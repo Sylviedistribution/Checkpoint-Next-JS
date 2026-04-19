@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import Image from "next/image";
 import { Project } from "@/types/project";
 import styles from "@/styles/ProjectDetails.module.css";
 
@@ -29,11 +30,15 @@ function buildFallbackImplementation(project: Project): string[] {
 
 export default function ProjectDetailView({ project }: ProjectDetailsProps) {
   const images = useMemo(() => {
-    if (project.gallery && project.gallery.length > 0) {
-      return project.gallery;
+    const galleryImages = project.gallery?.filter((imagePath) => Boolean(imagePath?.trim())) ?? [];
+
+    if (galleryImages.length > 0) {
+      return galleryImages;
     }
 
-    return [project.image, project.image, project.image];
+    // Fallback visuel pour eviter les emplacements vides dans le carrousel.
+    const fallbackImage = project.image?.trim() ? project.image : "/images/portfolio/portfolio1.png";
+    return [fallbackImage, fallbackImage, fallbackImage];
   }, [project.gallery, project.image]);
 
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -111,10 +116,12 @@ export default function ProjectDetailView({ project }: ProjectDetailsProps) {
           <button type="button" onClick={previousImage} className={styles.carouselButton}>
             Precedent
           </button>
-          <img
+          <Image
             src={images[currentImageIndex]}
             alt={`${project.name} capture ${currentImageIndex + 1}`}
             className={styles.carouselImage}
+            width={1600}
+            height={900}
           />
           <button type="button" onClick={nextImage} className={styles.carouselButton}>
             Suivant

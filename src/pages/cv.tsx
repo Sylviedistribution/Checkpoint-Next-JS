@@ -1,13 +1,21 @@
+import Image from "next/image";
 import styles from "@/styles/Cv.module.css";
-import { FaJava, FaLeaf, FaPhp, FaLink, FaLock, FaBuilding, FaMobile, FaReact, FaAngular, FaHtml5, FaCss3Alt, FaJs, FaBootstrap, FaGit, FaGithub, FaDocker, FaAws, FaDatabase, FaBriefcase, FaGraduationCap, FaMapMarkerAlt, FaCalendarAlt } from "react-icons/fa";
-import { SiMysql, SiFlutter, SiPostgresql, SiMongodb, SiOracle, SiTailwindcss, SiGitlab } from "react-icons/si";
+import { FaJava, FaLeaf, FaPhp, FaLink, FaLock, FaBuilding, FaMobile, FaReact, FaAngular, FaHtml5, FaCss3Alt, FaJs, FaBootstrap, FaGit, FaGithub, FaDocker, FaAws, FaDatabase, FaBriefcase, FaGraduationCap, FaMapMarkerAlt, FaCalendarAlt, FaDownload } from "react-icons/fa";
+import { SiMysql, SiFlutter, SiPostgresql, SiMongodb, SiTailwindcss, SiGitlab } from "react-icons/si";
 import { educations, experiences, professionalSummary } from "@/utils/cvData";
 
 export default function cv() {
     return (
         <div className={styles.page}>
             <section className={styles.header}>
-                <img src="/images/Sylvestre.jpg" alt="Sylvestre Picture" className={styles.picture}/>
+                <Image
+                    src="/images/Sylvestre.jpg"
+                    alt="Sylvestre Picture"
+                    className={styles.picture}
+                    width={220}
+                    height={220}
+                    priority
+                />
                 <div className={styles.container}>
                     <h1 className={styles.fullname}>Sylvestre IBOMBO GAKOSSO</h1>
                     <h2 className={styles.profession}>Software Engineer</h2>
@@ -17,6 +25,14 @@ export default function cv() {
                         <li>GitHub</li>
                         <li><FaGithub /> LinkedIn</li>
                     </ul>
+                    {/* Le fichier PDF doit etre place dans public/documents/. */}
+                    <a
+                        href="/documents/CV-Sylvestre-IBOMBO-GAKOSSO.pdf"
+                        download
+                        className={styles.downloadCv}
+                    >
+                        <FaDownload aria-hidden="true" /> Telecharger mon CV (PDF)
+                    </a>
                 </div>
             </section>
 

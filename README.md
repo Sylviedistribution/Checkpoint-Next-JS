@@ -14,10 +14,12 @@ Objectif: presenter mon profil, mes competences, mes projets et mes informations
 	- Education
 	- Competences sous forme de badges horizontaux avec icones colorees
 	- Certifications
+	- Bouton de telechargement du CV en PDF
 - Page Projets:
 	- Liste de projets uniformisee
 	- Cartes cliquables
 	- Badges technologies avec icones
+	- Images optimisees avec `next/image` + fallback visuel
 - Pages detail projet dynamiques (`/projects/[name]`):
 	- Bannière image
 	- Description approfondie
@@ -99,6 +101,16 @@ Chaque projet est normalise automatiquement (slug, id, bannerImage, sections det
 
 - la grille des projets
 - les pages detail projet
+
+## Gestion des images et du CV PDF
+
+- Les visuels des projets utilisent `next/image` pour un chargement plus fiable et optimise.
+- Si une image projet est manquante, un fallback est applique automatiquement.
+- Pour activer le bouton de telechargement du CV, ajouter votre PDF ici:
+
+```text
+public/documents/CV-Sylvestre-IBOMBO-GAKOSSO.pdf
+```
 
 ## Prochaine etape recommandee
 

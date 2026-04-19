@@ -1,5 +1,6 @@
 
 import { Project } from "@/types/project";
+import Image from "next/image";
 import Link from "next/link";
 import { FaCode, FaCss3Alt, FaHtml5, FaJava, FaJsSquare, FaReact } from "react-icons/fa";
 import { MdDesignServices } from "react-icons/md";
@@ -12,6 +13,8 @@ import { slugifyProjectName } from "@/utils/projectSlug";
 type ProjectItemProps = {
     project: Project;
 };
+
+const FALLBACK_PROJECT_IMAGE = "/images/portfolio/portfolio1.png";
 
 const TECH_ICONS: Record<string, IconType> = {
     react: FaReact,
@@ -39,12 +42,20 @@ const TECH_ICONS: Record<string, IconType> = {
 };
 
 export function ProjectItem({ project }: ProjectItemProps) {
+    // Garantit des URLs stables pour les routes dynamiques des projets.
     const projectSlug = project.slug ?? slugifyProjectName(project.name);
+    const cardImage = project.image?.trim() ? project.image : FALLBACK_PROJECT_IMAGE;
 
     return (
         <Link href={`/projects/${projectSlug}`} className={styles.cardLink}>
             <article className={styles.card}>
-            <img className={styles.media} src={project.image} alt={project.name} />
+            <Image
+                className={styles.media}
+                src={cardImage}
+                alt={project.name}
+                width={720}
+                height={440}
+            />
 
             <p className={styles.meta}>
                 {project.type} • {project.date}
@@ -55,17 +66,19 @@ export function ProjectItem({ project }: ProjectItemProps) {
             <p className={styles.description}>{project.description}</p>
 
             <div className={styles.techWrap}>
-                {project.technologies.map((tech) => (
-                    <span key={tech.name} className={styles.tech}>
-                        <i className={styles.icon} aria-hidden="true">
-                            {(() => {
-                                const Icon = TECH_ICONS[tech.icon.toLowerCase()] ?? FaCode;
-                                return <Icon />;
-                            })()}
-                        </i>
-                        {tech.name}
-                    </span>
-                ))}
+                {project.technologies.map((tech) => {
+                    // Fallback icone pour couvrir les technos non mappees.
+                    const Icon = TECH_ICONS[tech.icon.toLowerCase()] ?? FaCode;
+
+                    return (
+                        <span key={tech.name} className={styles.tech}>
+                            <i className={styles.icon} aria-hidden="true">
+                                <Icon />
+                            </i>
+                            {tech.name}
+                        </span>
+                    );
+                })}
             </div>
             </article>
         </Link>

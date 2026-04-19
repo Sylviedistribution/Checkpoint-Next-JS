@@ -90,6 +90,7 @@
   border-radius: 12px;
   height: clamp(220px, 40vw, 440px);
   object-fit: cover;
+  object-position: center;
   background: linear-gradient(135deg, #e8f0fb, #f8fcff);
 }
 
