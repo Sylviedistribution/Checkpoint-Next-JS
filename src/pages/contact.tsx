@@ -1,4 +1,52 @@
+import type { FormEvent } from "react";
 import styles from "@/styles/Contact.module.css";
+
+interface ContactFormValues {
+  nom: FormDataEntryValue | null;
+  email: FormDataEntryValue | null;
+  message: FormDataEntryValue | null;
+}
+
+async function submit(e: FormEvent<HTMLFormElement>): Promise<void> {
+  e.preventDefault();
+
+  const form = e.currentTarget;
+  const data = new FormData(form);
+
+  let nom = data.get("nom") as string;
+  let email = data.get("email") as string;
+  let message = data.get("message") as string;
+
+  await sendEmail(nom, email, message);
+
+  form.reset(); //Vider les champs
+
+}
+
+async function sendEmail(
+  nom: string,
+  email: string,
+  message: string
+): Promise<void> {
+  const response = await fetch("/api/contact", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      nom,
+      email,
+      message,
+    }),
+  });
+
+  if (!response.ok) {
+    throw new Error("Erreur lors de l'envoi du message");
+  }
+
+  const result = await response.json();
+  console.log(result);
+}
 
 export default function Contact() {
   return (
@@ -20,10 +68,10 @@ export default function Contact() {
             <li>Disponibilite: Immediate</li>
           </ul>
           <div className={styles.links}>
-            <a href="https://github.com" target="_blank" rel="noreferrer">
+            <a href="https://github.com/Sylviedistribution" target="_blank" rel="noreferrer">
               GitHub
             </a>
-            <a href="https://linkedin.com" target="_blank" rel="noreferrer">
+            <a href="https://www.linkedin.com/in/igs-568510220/" target="_blank" rel="noreferrer">
               LinkedIn
             </a>
           </div>
@@ -31,18 +79,18 @@ export default function Contact() {
 
         <article className={styles.card}>
           <h2>Envoyer un message</h2>
-          <form className={styles.form}>
+          <form onSubmit={submit} className={styles.form}>
             <label>
               Nom
-              <input type="text" placeholder="Votre nom" />
+              <input name="nom" type="text" placeholder="Votre nom" />
             </label>
             <label>
               Email
-              <input type="email" placeholder="vous@email.com" />
+              <input name="email" type="email" placeholder="vous@email.com" />
             </label>
             <label>
               Message
-              <textarea rows={5} placeholder="Decrivez votre besoin" />
+              <textarea name="message" rows={5} placeholder="Decrivez votre besoin" />
             </label>
             <button type="submit">Envoyer</button>
           </form>

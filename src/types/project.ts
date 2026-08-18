@@ -10,6 +10,7 @@ export interface Project {
   type: string;
   description: string;
   image: string;
+  video: string;
   bannerImage?: string;
   date: string;
   technologies: ProjectTechnology[];

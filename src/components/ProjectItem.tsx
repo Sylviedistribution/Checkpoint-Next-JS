@@ -2,9 +2,9 @@
 import { Project } from "@/types/project";
 import Image from "next/image";
 import Link from "next/link";
-import { FaCode, FaCss3Alt, FaHtml5, FaJava, FaJsSquare, FaReact } from "react-icons/fa";
+import { FaCode, FaCss3Alt, FaHtml5, FaJava, FaJsSquare, FaReact} from "react-icons/fa";
 import { MdDesignServices } from "react-icons/md";
-import { SiApachemaven, SiBootstrap, SiDart, SiElasticsearch, SiFlask, SiFlutter, SiJenkins, SiLaravel, SiMysql, SiPython, SiRedux,  SiC, SiPostgresql } from "react-icons/si";
+import { SiApachemaven, SiBootstrap, SiDart, SiElasticsearch, SiFlask, SiFlutter, SiJenkins, SiLaravel, SiMysql, SiPython, SiRedux,  SiC, SiPostgresql, SiExpress } from "react-icons/si";
 import { IconType } from "react-icons";
 import styles from "@/styles/ProjectItem.module.css";
 import { slugifyProjectName } from "@/utils/projectSlug";
@@ -39,6 +39,8 @@ const TECH_ICONS: Record<string, IconType> = {
     python: SiPython,
     postgresql: SiPostgresql,
     c: SiC,
+    express: SiExpress
+    
 };
 
 export function ProjectItem({ project }: ProjectItemProps) {

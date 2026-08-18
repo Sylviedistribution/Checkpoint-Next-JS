@@ -29,6 +29,7 @@ function buildFallbackImplementation(project: Project): string[] {
 }
 
 export default function ProjectDetailView({ project }: ProjectDetailsProps) {
+
   const images = useMemo(() => {
     const galleryImages = project.gallery?.filter((imagePath) => Boolean(imagePath?.trim())) ?? [];
 
@@ -58,7 +59,7 @@ export default function ProjectDetailView({ project }: ProjectDetailsProps) {
       current === images.length - 1 ? 0 : current + 1
     );
   };
-
+  console.log(images)
   return (
     <section className={styles.page}>
       <header
@@ -75,7 +76,8 @@ export default function ProjectDetailView({ project }: ProjectDetailsProps) {
       <div className={styles.contentGrid}>
         <article className={styles.block}>
           <h2>Description approfondie</h2>
-          <p>{longDescription}</p>
+          <p>{longDescription}</p><br />
+          <a  className={styles.voirplus}  href={project.url} target="_blanck"> Voir plus</a>
         </article>
 
         <article className={styles.block}>
@@ -112,9 +114,19 @@ export default function ProjectDetailView({ project }: ProjectDetailsProps) {
 
       <article className={styles.block}>
         <h2>Galerie du projet</h2>
+        {project.video && (
+          <div className={styles.video}>
+            <video
+            src={project.video}
+            controls
+            className={styles.projectVideo}
+          />
+          </div>
+
+        )}
         <div className={styles.carousel}>
           <button type="button" onClick={previousImage} className={styles.carouselButton}>
-            Precedent
+            Prec
           </button>
           <Image
             src={images[currentImageIndex]}
@@ -124,7 +136,7 @@ export default function ProjectDetailView({ project }: ProjectDetailsProps) {
             height={900}
           />
           <button type="button" onClick={nextImage} className={styles.carouselButton}>
-            Suivant
+            Suiv
           </button>
         </div>
       </article>

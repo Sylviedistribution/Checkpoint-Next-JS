@@ -45,13 +45,13 @@ export const experiences: Experience[] = [
 
 export const educations: Education[] = [
   {
-    title: "Master en Ingenierie Logicielle",
-    period: "Fevrier 2025 - En cours",
+    title: "Master en Génie Logiciel",
+    period: "Fevrier 2025 - Juillet 2026",
     school: "GOMYCODE, En ligne",
-    mention: "Mention: en cours",
+    mention: "Mention: Très bien",
   },
   {
-    title: "Licence en Ingenierie Logicielle",
+    title: "Licence en Génie Logiciel",
     period: "Decembre 2021 - Decembre 2024",
     school: "Institut Superieur d'Informatique, Dakar, Senegal",
     mention: "Mention: Felicitations (Haute Distinction)",

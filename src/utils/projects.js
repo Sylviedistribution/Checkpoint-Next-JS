@@ -32,12 +32,43 @@ function buildImplementationHighlights(project) {
 const rawProjects = [
 
     {
+        name: "Thottalk (Real Time Messaging)",
+        type: "Web App",
+        description: "Application de messagerie en temps réelle.",
+        image: "/images/thottalk/thottalk1.png",
+        video: "/videos/thottalk-presentation.mp4",
+        gallery: [
+            "/images/thottalk/thottalk1.png",
+        ],
+        date: "2026",
+        url: "https://thottalk.vercel.app/",
+        technologies: [
+            { name: "React", icon: "react" },
+            { name: "Tailwindcss", icon: "tailwindcss" },
+            { name: "Node", icon: "node" },
+            { name: "Express", icon: "express" },
+            { name: "MongoDB", icon: "mongoDB" },
+            { name: "Docker", icon: "docker" },
+        ]
+    },
+
+    {
         name: "Trello-like Todo List (Drag & Drop)",
         type: "Web App",
         description: "Application de gestion de tâches inspirée de Trello, permettant l’organisation des tâches via des colonnes et un système de drag & drop fluide pour une meilleure productivité.",
         image: "/images/todo-list/todo1.png",
+        gallery: [
+            "/images/todo-list/todo1.png",
+            "/images/todo-list/todo2.png",
+            "/images/todo-list/todo3.png",
+            "/images/todo-list/todo4.png",
+            "/images/todo-list/todo5.png",
+            "/images/todo-list/todo6.png",
+            "/images/todo-list/todo7.png",
+
+        ],
         date: "2025",
-        url: "",
+        url: "https://managing-state-in-react-checkpoint.vercel.app/",
         technologies: [
             { name: "React", icon: "react" },
             { name: "Redux", icon: "redux" },
@@ -50,8 +81,15 @@ const rawProjects = [
         type: "Web Design",
         description: "Portfolio personnel développé pour présenter mes compétences et projets à travers une interface simple, responsive et structurée en HTML, CSS et JavaScript.",
         image: "/images/portfolio/portfolio1.png",
+        gallery: [
+            "/images/portfolio/portfolio1.png",
+            "/images/portfolio/portfolio2.png",
+            "/images/portfolio/portfolio3.png",
+            "/images/portfolio/portfolio4.png",
+            "/images/portfolio/portfolio5.png"
+        ],
         date: "2025",
-        url: "",
+        url: "https://css-project-lake.vercel.app/",
         technologies: [
             { name: "HTML", icon: "html" },
             { name: "CSS", icon: "css" },
@@ -64,8 +102,13 @@ const rawProjects = [
         type: "Web App",
         description: "Plateforme de gestion et de vente de tickets intégrant la génération et la validation de QR codes pour sécuriser et automatiser le contrôle d’accès.",
         image: "/images/eticket/eticket1.png",
+        gallery: [
+            "/images/eticket/eticket1.png",
+            "/images/eticket/eticket2.png",
+            "/images/eticket/eticket3.png",
+        ],
         date: "2025",
-        url: "",
+        url: "ticket-france-eclair.vercel.app",
         technologies: [
             { name: "React", icon: "react" },
             { name: "Laravel", icon: "laravel" },
@@ -78,8 +121,9 @@ const rawProjects = [
         type: "Mobile App",
         description: "Application mobile orientée mode permettant la personnalisation de vêtements avec une expérience interactive et une intégration d’éléments 3D.",
         image: "/images/mprew/mprew1.jpg",
+        video: "/videos/mprew-presentation.mp4",
         date: "2024",
-        url: "",
+        url: "https://github.com/Sylviedistribution/rapport_de_stage",
         technologies: [
             { name: "Flutter", icon: "flutter" },
             { name: "Laravel", icon: "laravel" },
@@ -90,12 +134,20 @@ const rawProjects = [
     {
         name: "Mia Dreams",
         type: "Website",
-        description: "Site vitre de l'entreprise Mia Dreams destiné à mettre en avant repr2senter la marque, enforcer son branding et exposer son catalogue.",
+        description: "Site vitre de l'entreprise Mia Dreams destiné à mettre en avant représenter la marque, enforcer son branding et exposer son catalogue.",
         image: "/images/mia-dreams/mia-dreams1.png",
+        gallery: [
+            "/images/mia-dreams/mia-dreams1.png",
+            "/images/mia-dreams/mia-dreams2.png",
+            "/images/mia-dreams/mia-dreams3.png",
+            "/images/mia-dreams/mia-dreams4.png",
+            "/images/mia-dreams/mia-dreams5.png",
+            "/images/mia-dreams/mia-dreams6.png",
+            "/images/mia-dreams/mia-dreams7.png",
+        ],
         date: "2024",
         url: "https://mia-dreams.com/",
         technologies: [
-            { name: "Flutter", icon: "flutter" },
             { name: "Laravel", icon: "laravel" },
             { name: "Bootstrap", icon: "bootstrap" }
         ]
@@ -106,8 +158,13 @@ const rawProjects = [
         type: "Mobile App",
         description: "Application météo interactive inspirée de l’univers Pokémon, transformant les données climatiques en représentations visuelles dynamiques.",
         image: "/images/pokeweather/pokeweather1.png",
+        video: "/videos/pokeweather-presentation.mp4",
+        gallery: [
+            "/images/pokeweather/pokeweather1.png",
+            "/images/pokeweather/pokeweather2.png",
+        ],
         date: "2024",
-        url: "",
+        url: "https://github.com/Sylviedistribution/application_meteo_examen",
         technologies: [
             { name: "Flutter", icon: "flutter" },
             { name: "Dart", icon: "dart" },
@@ -135,8 +192,13 @@ const rawProjects = [
         type: "Web App",
         description: "Application de réservation de billets de train avec gestion des utilisateurs et des réservations dans un système structuré et sécurisé.",
         image: "/images/ter/ter1.png",
+        gallery: [
+            "/images/ter/ter1.png",
+            "/images/ter/ter2.png",
+            "/images/ter/ter3.png",
+        ],
         date: "2024",
-        url: "",
+        url: "https://github.com/Sylviedistribution/TER",
         technologies: [
             { name: "Laravel", icon: "laravel" },
             { name: "MySQL", icon: "mysql" }
@@ -161,8 +223,15 @@ const rawProjects = [
         type: "Web App",
         description: "Plateforme de blog avec gestion des articles, commentaires et interface d’administration pour la publication de contenu dynamique.",
         image: "/images/blog/blog1.png",
+        gallery: [
+            "/images/blog/blog1.png",
+            "/images/blog/blog2.png",
+            "/images/blog/blog3.png",
+            "/images/blog/blog4.png",
+            "/images/blog/blog5.png",
+        ],
         date: "2024",
-        url: "",
+        url: "https://github.com/Sylviedistribution/MonBlog",
         technologies: [
             { name: "Laravel", icon: "laravel" },
             { name: "MySQL", icon: "mysql" }

@@ -10,7 +10,8 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  background-size: cover;
+  background-repeat: no-repeat;
+  background-size: contain;
   background-position: center;
   color: #ffffff;
   box-shadow: 0 18px 28px rgba(8, 30, 53, 0.18);
@@ -85,11 +86,26 @@
   align-items: center;
 }
 
+.video {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 20px 10%;
+  max-height: 500px;
+}
+
+.video video {
+  width: 100%;
+  max-height: 500px;
+  object-fit: contain;
+  display: block;
+}
+
 .carouselImage {
   width: 100%;
   border-radius: 12px;
   height: clamp(220px, 40vw, 440px);
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
   background: linear-gradient(135deg, #e8f0fb, #f8fcff);
 }
@@ -102,6 +118,32 @@
   color: #ffffff;
   font-weight: 700;
   cursor: pointer;
+}
+
+.voirplus {
+  display: inline-block;
+  border: none;
+  border-radius: 999px;
+  padding: 8px;
+  background: #10253d;
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+  animation: bounce 3s ease-in-out infinite;
+}
+
+
+@keyframes bounce {
+
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+  }
+
+  40% {
+    transform: translateY(-10px);
+  }
 }
 
 @media (max-width: 860px) {

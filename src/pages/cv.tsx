@@ -1,6 +1,6 @@
 import Image from "next/image";
 import styles from "@/styles/Cv.module.css";
-import { FaJava, FaLeaf, FaPhp, FaLink, FaLock, FaBuilding, FaMobile, FaReact, FaAngular, FaHtml5, FaCss3Alt, FaJs, FaBootstrap, FaGit, FaGithub, FaDocker, FaAws, FaDatabase, FaBriefcase, FaGraduationCap, FaMapMarkerAlt, FaCalendarAlt, FaDownload } from "react-icons/fa";
+import { FaJava, FaLeaf, FaPhp, FaLink, FaLock, FaBuilding, FaMobile, FaReact, FaAngular, FaHtml5, FaCss3Alt, FaJs, FaBootstrap, FaGit, FaGithub, FaDocker, FaAws, FaDatabase, FaBriefcase, FaGraduationCap, FaMapMarkerAlt, FaCalendarAlt, FaDownload, FaLinkedin } from "react-icons/fa";
 import { SiMysql, SiFlutter, SiPostgresql, SiMongodb, SiTailwindcss, SiGitlab } from "react-icons/si";
 import { educations, experiences, professionalSummary } from "@/utils/cvData";
 
@@ -22,12 +22,12 @@ export default function cv() {
                     <ul className={styles.personalInfos}>
                         <li>Dakar, Sénégal</li>
                         <li>isylvestre757@gmail.com</li>
-                        <li>GitHub</li>
-                        <li><FaGithub /> LinkedIn</li>
+                        <li><FaGithub/><a href="https://github.com/Sylviedistribution">GitHub</a></li>
+                        <li><FaLinkedin/><a href="https://www.linkedin.com/in/igs-568510220/">LinkedIn</a></li>
                     </ul>
-                    {/* Le fichier PDF doit etre place dans public/documents/. */}
+
                     <a
-                        href="/documents/CV-Sylvestre-IBOMBO-GAKOSSO.pdf"
+                        href="/documents/CV_Sylvestre_IBOMBO_GAKOSSO_Fullstack.pdf"
                         download
                         className={styles.downloadCv}
                     >
